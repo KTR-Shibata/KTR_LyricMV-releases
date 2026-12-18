@@ -58,20 +58,22 @@ certutil -hashfile KTR_LyricMV-<版>-setup.exe SHA256
 本ソフトウェア（KTR_LyricMV と組み立てツール。同梱のオープンソースソフトウェアを除きます）について、次のことを禁止します。
 
 - リバースエンジニアリング、逆コンパイル、逆アセンブル、そのほかの方法でプログラムを解析すること
+- 解析して得た情報や、本ソフトウェアに含まれるデータ（内蔵のプリセット、エフェクトや雰囲気の定義など）を、本ソフトウェアと同等または類似の製品・サービスの開発や提供に使うこと
 - 改変すること、改変したものを配布すること
 - 作者の許可なく、再配布・販売・貸与すること（ダウンロードページの紹介やリンクは自由です）
 
-ただし、法令によって認められる行為は除きます。同梱のオープンソースソフトウェア（JIZURA など）は、それぞれのライセンス（`THIRD-PARTY-NOTICES.txt`）に従います。
-本ソフトウェアで作った動画やプロジェクトは、この禁止事項の対象ではありません。
+ただし、適用される法令が、この定めにかかわらず認めている行為は、その範囲に限り除きます。同梱のオープンソースソフトウェア（JIZURA など）は、それぞれのライセンス（`THIRD-PARTY-NOTICES.txt`）に従います。
+本ソフトウェアで作った動画やプロジェクト、ご自身で作ったプリセットや定義ファイルは、この禁止事項の対象ではありません。
 
 The following are prohibited for this software (KTR_LyricMV and its builder tool, excluding the bundled open-source software):
 
 - Reverse engineering, decompiling, disassembling, or otherwise analyzing the program
+- Using information obtained by such analysis, or the data included in this software (such as its built-in presets and its effect and mood definitions), to develop or provide a product or service that is equivalent or similar to this software
 - Modifying it, or distributing modified versions of it
 - Redistributing, selling, or lending it without the author's permission (introducing or linking to the download page is welcome)
 
-This does not apply to acts permitted by applicable law. The bundled open-source software (such as JIZURA) is governed by its own license (see `THIRD-PARTY-NOTICES.txt`).
-Videos and projects you make with this software are not subject to these restrictions.
+These restrictions do not apply to the extent that applicable law expressly permits an act despite them. The bundled open-source software (such as JIZURA) is governed by its own license (see `THIRD-PARTY-NOTICES.txt`).
+Videos and projects you make with this software, and presets and definition files you write yourself, are not subject to these restrictions.
 
 </details>
 
