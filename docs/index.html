@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" href="assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap">
 <style>
   /* Layout: one column like a song's timeline - a hero with the download, then beats 1-2-3 to start, then what it does. */
   :root {
@@ -29,7 +29,7 @@
     --dusk-a: #2b2350;      /* the sample's sky */
     --dusk-b: #e0866a;
     --chip: #eeebf7;
-    --display: "Dela Gothic One", "Zen Kaku Gothic New", "Yu Gothic UI", sans-serif;
+    --display: "Zen Kaku Gothic New", "Yu Gothic UI", sans-serif;
     --body: "Zen Kaku Gothic New", "Yu Gothic UI", "Hiragino Sans", "Meiryo", sans-serif;
     --mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
     color-scheme: light;
@@ -50,20 +50,20 @@
   a { color: var(--accent); }
   a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--marker); outline-offset: 3px; border-radius: 6px; }
   h1, h2, h3 { text-wrap: balance; line-height: 1.35; }
-  h2 { font-family: var(--display); font-weight: 400; font-size: clamp(22px, 3.2vw, 28px); margin: 0 0 18px; letter-spacing: .02em; }
+  h2 { font-family: var(--display); font-weight: 900; font-size: clamp(22px, 3.2vw, 28px); margin: 0 0 18px; letter-spacing: .02em; }
   .unused-proposal { font-size: 13px; color: var(--ink-dim); text-align: center; padding-block: 10px; border-bottom: 1px dashed var(--rule); }
 
   /* ---- top bar */
   .bar { display: flex; align-items: center; gap: 12px; padding-block: 18px; }
   .bar img { width: 36px; height: 36px; border-radius: 8px; }
-  .bar b { font-family: var(--display); font-weight: 400; font-size: 18px; letter-spacing: .02em; }
+  .bar b { font-family: var(--display); font-weight: 900; font-size: 18px; letter-spacing: .02em; }
   .bar nav { margin-left: auto; display: flex; gap: 18px; font-size: 14px; flex-wrap: wrap; }
   .bar nav a { color: var(--ink-dim); text-decoration: none; }
   .bar nav a:hover { color: var(--ink); }
 
   /* ---- hero */
   .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px; align-items: center; padding-block: 28px 40px; }
-  .hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 4.6vw, 46px); margin: 0 0 14px; letter-spacing: .01em; }
+  .hero h1 { font-family: var(--display); font-weight: 900; font-size: clamp(30px, 4.6vw, 46px); margin: 0 0 14px; letter-spacing: .01em; }
   .hero h1 em { font-style: normal; color: var(--marker); }
   .hero p.lead { font-size: 17px; color: var(--ink-dim); margin: 0 0 24px; max-width: 30em; }
   .dl { display: grid; gap: 10px; justify-items: start; }
@@ -94,6 +94,13 @@
   .beats p { margin: 0; color: var(--ink-dim); font-size: 14.5px; line-height: 1.7; }
   .smart { margin-top: 14px; font-size: 14px; color: var(--ink-dim); }
 
+  /* ---- what is new in this version: six small cards */
+  .news { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; list-style: none; padding: 0; margin: 0; }
+  .news li { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; display: grid; gap: 4px; align-content: start; }
+  .news b { font-size: 16px; }
+  .news p { margin: 0; color: var(--ink-dim); font-size: 14px; line-height: 1.7; }
+  .ver { font-family: var(--mono); font-size: 12px; color: var(--marker); letter-spacing: .08em; margin: 0 0 4px; }
+
   /* ---- features: picture beside words */
   .feat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 40px; align-items: center; margin-bottom: 34px; }
   .feat:nth-of-type(even) .pic { order: 2; }
@@ -119,7 +126,7 @@
   @media (max-width: 760px) {
     .hero, .feat, .two { grid-template-columns: minmax(0, 1fr); }
     .feat:nth-of-type(even) .pic { order: 0; }
-    .beats { grid-template-columns: minmax(0, 1fr); }
+    .beats, .news { grid-template-columns: minmax(0, 1fr); }
     .bar nav { display: none; }
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -147,6 +154,7 @@
     <b>KTR_LyricMV</b>
     <nav aria-label="ページ内">
       <a href="#start">はじめかた</a>
+      <a href="#new">1.1 の新機能</a>
       <a href="#features">できること</a>
       <a href="#needs">動作環境</a>
       <a href="#faq">よくある質問</a>
@@ -163,6 +171,8 @@
           <span>Microsoft Store で入手<small>無料 ・ Windows 10 / 11</small></span>
         </a>
         <span class="alt">ストアが使えない PC 向け: <a id="dl-setup" href="https://github.com/KTR-Shibata/KTR_LyricMV-releases/releases/latest">インストーラー版<span id="dl-setup-meta"></span></a> ・ <a id="dl-zip" href="https://github.com/KTR-Shibata/KTR_LyricMV-releases/releases/latest">zip 版<span id="dl-zip-size"></span></a></span>
+        <!-- ストア版が 1.1 になったら、次の 1 行は消す -->
+        <span class="alt" id="store-note">ストア版は今は ver. 1.0 です。順次 1.1 になります。</span>
         <div class="meta"><span class="chip">Windows 10 / 11（64 bit）</span><span class="chip">ネット接続不要</span><span class="chip">AI不使用</span></div>
       </div>
     </div>
@@ -189,9 +199,22 @@
 （まず KTR_LyricMV の使い心地を試してみて、気に入ったら ffmpeg を入れる手順で大丈夫です）。</p>
   </section>
 
+  <section id="new">
+    <p class="ver">VER. 1.1</p>
+    <h2>1.1 で新しくなったところ</h2>
+    <ul class="news">
+      <li><b>組み立てが「かんたん」に</b><p>曲を入れる → 雰囲気を選ぶ → 絵を入れる → 組み立てる、の 4 つの画面を進むだけ。雰囲気は 15 種増えて 29 種、見本の絵を見て選べます。</p></li>
+      <li><b>音声クリップの編集</b><p>タイムラインの音声を、クリップとして選ぶ・動かす・端を縮める・切る・消す。m4a・aac・ogg・aif も読み込めます。</p></li>
+      <li><b>読み上げの話者まわり</b><p>セリフを誰が話しているかを推定して【名前】を入れます。あとから話者を変えたり、歌詞トラックの歌詞を読み上げたりもできます。</p></li>
+      <li><b>見やすいタイムライン</b><p>選んだトラックを枠で囲み、曲全体の全体図、素材クリップの小さな絵。終わりで止める、プレビューを別の窓に出す、も。</p></li>
+      <li><b>キーの割り当てと保存の控え</b><p>キーを好きなキーに変えられます。上書き保存の前の状態を控えに残して戻せるほか、書き出し設定の組や書体の置き換えも。</p></li>
+      <li><b>派手な文字エフェクト 8 種</b><p>ホログラム投影・竜巻・斬撃・風船が割れる・焼け落ちる・ミラーボール など。</p></li>
+    </ul>
+    <p class="smart">不具合の修正を含む変更点の一覧は、<a href="https://github.com/KTR-Shibata/KTR_LyricMV-releases/releases/latest">最新版のリリース</a>にあります。</p>
+  </section>
+
   <section id="features">
     <h2>できること</h2>
-    <p class="smart" style="margin: -6px 0 26px">ver. 1.0 で、曲から組み立てる・テンポの自動検出・書き出しの予約などが加わりました（<a href="https://github.com/KTR-Shibata/KTR_LyricMV-releases/releases/latest">変更点の一覧</a>）。</p>
     <div class="feat">
       <div class="pic"><img src="assets/main-window.png" alt="KTR_LyricMV のメイン画面。左に編集パネル、右にプレビュー、下に拍のタイムライン"></div>
       <div><h3>拍で並べる、見たまま書き出す</h3><p>位置と長さは秒ではなく「小節・拍」。曲を流しながら Enter を押すだけで、歌詞を 1 行ずつ置けます。テンポと 1 小節目の頭は、曲を聞いて自動で見つけられます。プレビューの絵と音が、そのまま MP4 になります。</p></div>
@@ -201,8 +224,8 @@
       <div><h3>迷ったら、サイコロで 9 案</h3><p>グラデーション・光沢・質感・筆のかすれなど 54 種の見た目と、登場・退場・ループの動きから選べます。決めきれないときはサイコロを振ると、選んだ歌詞そのもので 9 通りの案が並びます。押して試し、気に入ったら「これにする」。</p></div>
     </div>
     <div class="feat">
-      <div class="pic"><img src="assets/build-tool.png" alt="組み立てツールの画面。左に雰囲気のボタンとパートの一覧、右に組み立ての報告"></div>
-      <div><h3>曲から、まるごと組み立てる</h3><p>曲・歌詞のテキスト・歌詞の入ったボーカル MIDI と写真を選び、雰囲気（しっとり・元気・サイバー・和風など 14 種）を選ぶと、歌に合わせて歌詞を並べたプロジェクトができあがります。そこから自由に手直しできます。歌詞の無いメロディの MIDI に歌詞を当てる「譜割」も付いています。</p></div>
+      <div class="pic"><img src="assets/build-easy.png" alt="組み立てツールのかんたん画面。4 つの段階の 2 つ目「雰囲気を選ぶ」で、しっとり・切ない・元気などの見本の絵が並ぶ"></div>
+      <div><h3>曲から、まるごと組み立てる</h3><p>曲・歌詞のテキスト・歌詞の入ったボーカル MIDI と写真を入れ、雰囲気（しっとり・元気・サイバー・和風・爽やか・アニメOP など 29 種）を見本の絵から選ぶと、歌に合わせて歌詞を並べたプロジェクトができあがります。4 つの画面を順に進むだけの「かんたん」画面と、細かく決められる「くわしい」画面があります。そこから自由に手直しできます。歌詞の無いメロディの MIDI に歌詞を当てる「譜割」も付いています。</p></div>
     </div>
     <div class="feat">
       <div class="pic"><video src="assets/jizura.mp4" poster="assets/jizura.jpg" autoplay muted loop playsinline aria-label="JIZURA レイヤー（JZシンセ80s）が歌詞から組み立てた文字PV の 8 秒。帯がずれ重なる文字、円に沿う文字、吹き出しなどが次々に切り替わる"></video></div>
@@ -210,7 +233,7 @@
     </div>
     <div class="feat">
       <div class="pic"><img src="assets/narration.png" alt="読み上げて並べるのダイアログ。本文の欄に小説の文章、声・速さ・高さなどの設定"></div>
-      <div><h3>小説を読み上げて、朗読動画に</h3><p>小説などの文章を、PC で動かした VOICEVOX に 1 文ずつ読み上げてもらい、声の音声トラックと、数行ずつの文字のクリップにして並べます。人物ごとに声・見た目・立ち絵を変えたり、効果音・BGM・背景を入れたりもできます。読み方は文ごとに下見して直せて、声の大きさも聴きやすく整えるので、朗読動画やオーディオブックがすぐ作れます。</p></div>
+      <div><h3>小説を読み上げて、朗読動画に</h3><p>小説などの文章を、PC で動かした VOICEVOX に 1 文ずつ読み上げてもらい、声の音声トラックと、数行ずつの文字のクリップにして並べます。人物ごとに声・見た目・立ち絵を変えたり、効果音・BGM・背景を入れたりもできます。セリフの話者は、本文から推定して入れられます。読み方は文ごとに下見して直せて、声の大きさも聴きやすく整えるので、朗読動画やオーディオブックがすぐ作れます。</p></div>
     </div>
     <div class="feat">
       <div class="pic"><img src="assets/scene.jpg" alt="夕焼けの山並みと木の枝を奥行き違いで重ねた景色に、歌詞「夜をほどいていく」"></div>
